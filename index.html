@@ -14,7 +14,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Zyora",
-      "alternateName": "Zyora Voice Chat",
+      "alternateName": "Zyora Group Voice Chat",
       "url": "https://zyora-official-website.vercel.app/"
     }
     </script>
@@ -192,15 +192,8 @@
         </div>
     </header>
 
-    <!-- 30Vh Black Top Sheet for Tabs with new Cancel Button -->
+    <!-- 35Vh Black Top Sheet for Tabs (Cross icon removed) -->
     <div id="top-sheet" class="fixed top-0 left-0 w-full h-[35vh] bg-black z-[100] transform -translate-y-full transition-transform duration-300 ease-in-out border-b border-gray-800 flex flex-col justify-center items-center shadow-2xl">
-        <button id="close-sheet-btn" class="absolute top-5 right-5 text-gray-400 hover:text-white transition hover:scale-110">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
-        
         <div class="flex flex-col items-center gap-4 mt-2">
             <a href="#home" class="menu-link text-lg font-medium text-gray-300 transition hover:text-blue-500">Home</a>
             <a href="#feature" class="menu-link text-lg font-medium text-gray-300 transition hover:text-blue-500">Feature</a>
@@ -236,51 +229,53 @@
         </div>
     </div>
 
-    <!-- Request Account Deletion Page Overlay (Opens after Delete confirm) -->
-    <div id="delete-request-page" class="fixed inset-0 z-[200] hidden overflow-y-auto bg-slate-50 px-4 py-10 text-slate-900">
-        <section class="relative mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <button id="close-delete-request-page" type="button" aria-label="Close" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
+    <!-- Request Account Deletion Page Overlay (Full White, No Card, Back + Deletion Row) -->
+    <div id="delete-request-page" class="fixed inset-0 z-[200] hidden overflow-y-auto bg-white text-slate-900">
+        <div class="mx-auto w-full max-w-xl px-5 pb-10 pt-4">
+            <!-- Top Row: Left Back Icon + Center Heading "Deletion" -->
+            <div class="relative flex items-center justify-center py-2">
+                <button id="back-delete-request-page" type="button" aria-label="Back" class="absolute left-0 flex h-9 w-9 items-center justify-center rounded-full text-slate-800 hover:bg-gray-100 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <h1 class="text-lg font-bold text-slate-900">Deletion</h1>
+            </div>
 
-            <p class="text-sm font-bold tracking-wide text-teal-700">ZYORA GROUP VOICE CHAT</p>
-            <h1 class="mt-2 text-2xl font-bold">Request Account Deletion</h1>
-            <p class="mt-3 text-sm leading-6 text-slate-600">Submit this form to request deletion of your Zyora account. Enter the account ID and email address associated with your account. The Zyora team may contact you to verify the request.</p>
+            <h2 class="mt-6 text-base font-bold text-slate-900">Introduction</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Submit this form to request deletion of your Zyora account. Enter the account ID and email address associated with your account. The Zyora team may contact you to verify the request.</p>
 
             <form id="delete-request-form" class="mt-6 space-y-4">
-                <label class="block text-sm font-semibold">Zyora Account ID
-                    <input id="del-account-id" required maxlength="128" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-teal-600" placeholder="Enter your account ID" />
+                <label class="block text-sm font-semibold text-slate-900">Zyora Account ID
+                    <input id="del-account-id" required maxlength="128" class="mt-1.5 w-full rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-3 text-sm text-slate-900 placeholder-gray-500 outline-none focus:border-gray-400" placeholder="Enter your account ID" />
                 </label>
-                <label class="block text-sm font-semibold">Registered email address
-                    <input id="del-email" required type="email" maxlength="254" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-teal-600" placeholder="name@example.com" />
+                <label class="block text-sm font-semibold text-slate-900">Registered email address
+                    <input id="del-email" required type="email" maxlength="254" class="mt-1.5 w-full rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-3 text-sm text-slate-900 placeholder-gray-500 outline-none focus:border-gray-400" placeholder="name@example.com" />
                 </label>
-                <label class="block text-sm font-semibold">Reason (optional)
-                    <textarea id="del-reason" maxlength="500" rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-teal-600" placeholder="Tell us why you want to delete your account"></textarea>
+                <label class="block text-sm font-semibold text-slate-900">Reason (optional)
+                    <textarea id="del-reason" maxlength="500" rows="3" class="mt-1.5 w-full rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-3 text-sm text-slate-900 placeholder-gray-500 outline-none focus:border-gray-400" placeholder="Tell us why you want to delete your account"></textarea>
                 </label>
                 <label class="flex items-start gap-2 text-sm leading-5 text-slate-600">
                     <input id="del-confirmed" type="checkbox" class="mt-1" />
-                    I confirm that I am requesting deletion of my Zyora account and understand that account data removal is permanent after the recovery period.
+                    I confirm that I am requesting deletion of my Zyora account and understand that once approved after the 7-day period, my account cannot be recovered.
                 </label>
                 <button id="del-submit-btn" type="submit" disabled class="w-full rounded-lg bg-red-600 px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Submit deletion request</button>
             </form>
 
             <p id="del-status-msg" role="status" class="mt-4 hidden rounded-lg p-3 text-sm"></p>
 
-            <div class="mt-8 border-t border-slate-100 pt-5">
-                <h2 class="font-semibold">What happens next?</h2>
+            <div class="mt-8 border-t border-gray-200 pt-5">
+                <h2 class="font-semibold text-slate-900">What happens next?</h2>
                 <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-600">
                     <li>Your request is received by the Zyora team for review.</li>
-                    <li>A 7-day recovery period starts when the request is received. You may contact Zyora Support from inside the app during this period to ask to cancel it.</li>
-                    <li>After the recovery period, an authorized administrator reviews and processes the request.</li>
+                    <li>A 7-day recovery period starts when the request is received. You may contact Zyora Support from inside the app during these 7 days to ask to cancel it.</li>
+                    <li>After 7 days, once the deletion request is approved, your account will be permanently deleted and cannot be recovered.</li>
                 </ul>
-                <h2 class="mt-5 font-semibold">Data deletion and retention</h2>
-                <p class="mt-2 text-sm leading-6 text-slate-600">After the 7-day recovery period and administrator approval, Zyora deletes the matched account profile and login record, profile media, and linked account records for wallet activity, gifts, seller transfers, game activity, check-ins, store inventory, and account bans. Messages or shared room content already delivered to other users may remain in their copies. Records required for legal, security, fraud-prevention, payment-dispute, or service-integrity purposes may be retained for the period required for that purpose. The deletion-request audit record is kept for 30 days after completion and then removed.</p>
+                <h2 class="mt-5 font-semibold text-slate-900">Data deletion and retention</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-600">After the 7-day period and administrator approval, Zyora permanently deletes the matched account profile and login record, profile media, and linked account records for wallet activity, gifts, seller transfers, game activity, check-ins, store inventory, and account bans. Once approved after 7 days, account recovery is not possible. Messages or shared room content already delivered to other users may remain in their copies. Records required for legal, security, fraud-prevention, payment-dispute, or service-integrity purposes may only be retained if legally required.</p>
                 <p class="mt-5 text-xs text-slate-400">Zyora Group Voice Chat · Account deletion request page</p>
             </div>
-        </section>
+        </div>
     </div>
 
     <main class="flex-grow px-4 py-8 md:px-8 relative z-10 flex flex-col gap-6">
@@ -518,8 +513,7 @@
     <script>
         const menuBtn = document.getElementById('menu-btn');
         const topSheet = document.getElementById('top-sheet');
-        const closeSheetBtn = document.getElementById('close-sheet-btn');
-        const cancelSheetBtn = document.getElementById('cancel-sheet-btn'); // New Cancel Button
+        const cancelSheetBtn = document.getElementById('cancel-sheet-btn');
         const menuLinks = document.querySelectorAll('.menu-link');
 
         const myAccountBtn = document.getElementById('my-account-btn');
@@ -530,7 +524,7 @@
 
         // ==== Request Account Deletion Page Elements ====
         const deleteRequestPage = document.getElementById('delete-request-page');
-        const closeDeleteRequestPageBtn = document.getElementById('close-delete-request-page');
+        const backDeleteRequestPageBtn = document.getElementById('back-delete-request-page');
         const deleteRequestForm = document.getElementById('delete-request-form');
         const delAccountId = document.getElementById('del-account-id');
         const delEmail = document.getElementById('del-email');
@@ -571,7 +565,7 @@
         };
 
         delConfirmed.addEventListener('change', updateDeleteSubmitState);
-        closeDeleteRequestPageBtn.addEventListener('click', closeDeleteRequestPage);
+        backDeleteRequestPageBtn.addEventListener('click', closeDeleteRequestPage);
 
         deleteRequestForm.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -604,7 +598,7 @@
                 if (result.success !== true) {
                     throw new Error(result.error || "The server did not confirm your request. Please try again.");
                 }
-                showDeleteStatus("Your account deletion request has been submitted successfully. A 7-day recovery period applies before deletion.", false);
+                showDeleteStatus("Your account deletion request has been submitted successfully. A 7-day recovery period applies before permanent deletion.", false);
                 delAccountId.value = "";
                 delEmail.value = "";
                 delReason.value = "";
@@ -629,8 +623,7 @@
         };
 
         menuBtn.addEventListener('click', openTopSheet);
-        closeSheetBtn.addEventListener('click', closeTopSheet);
-        cancelSheetBtn.addEventListener('click', closeTopSheet); // Click events for new Cancel button
+        cancelSheetBtn.addEventListener('click', closeTopSheet);
 
         menuLinks.forEach(link => {
             link.addEventListener('click', () => {
