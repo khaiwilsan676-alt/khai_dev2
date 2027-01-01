@@ -880,7 +880,7 @@
         const delStatusMsg = document.getElementById('del-status-msg');
 
         // Agar backend alag domain (jaise Render) pe hai toh yaha base URL daal dena, same domain pe empty rehne do
-        const API_BASE_URL = "";
+        const API_BASE_URL = "https://zyora-group-voice-chat.onrender.com";
         const apiUrl = (path) => (API_BASE_URL ? `${API_BASE_URL.replace(/\/+$/, "")}${path}` : path);
 
         let delLoading = false;
@@ -939,11 +939,25 @@
                 } catch {
                     /* Keep a clear fallback for non-JSON server responses. */
                 }
+                const getApiErrorMessage = (value) => {
+                    if (typeof value === "string" && value.trim()) return value;
+                    if (value && typeof value === "object") {
+                        for (const key of ["message", "error", "detail", "description"]) {
+                            const candidate = value[key];
+                            if (typeof candidate === "string" && candidate.trim()) return candidate;
+                            if (candidate && typeof candidate === "object") {
+                                const nested = getApiErrorMessage(candidate);
+                                if (nested) return nested;
+                            }
+                        }
+                    }
+                    return "";
+                };
                 if (!response.ok) {
-                    throw new Error(result.error || `Submission failed (HTTP ${response.status}). Please try again.`);
+                    throw new Error(getApiErrorMessage(result.error || result) || `Submission failed (HTTP ${response.status}). Please try again.`);
                 }
                 if (result.success !== true) {
-                    throw new Error(result.error || "The server did not confirm your request. Please try again.");
+                    throw new Error(getApiErrorMessage(result.error || result) || "The server did not confirm your request. Please try again.");
                 }
                 showDeleteStatus("Your account deletion request has been submitted successfully. It is now under our 7-day review window—once approved, your account will be permanently deleted with no recovery.", false);
                 delAccountId.value = "";
